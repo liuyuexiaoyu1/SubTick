@@ -86,15 +86,12 @@ public class BlockEventQueue extends TickingQueue
         //#endif
         //$$ {
         //#endif
-          if(!level.doBlockEvent(blockEvent))
-          {
+        //if(level.shouldTickBlocksAt(ChunkPos.pack(blockEvent.pos()))) {
+          if (!level.doBlockEvent(blockEvent)) {
             //queue.remove(new QueueElement(blockEvent, depth-1));
-            if(mirrorSuccess && !spentQueue.isEmpty()) {
+            if (mirrorSuccess && !spentQueue.isEmpty()) {
               spentQueue.remove(spentQueue.size() - 1);
             }
-            //#if MC >= 11800
-            //$$ level.blockEventsToReschedule.add(blockEvent);
-            //#endif
             continue;
           }
 
@@ -107,14 +104,19 @@ public class BlockEventQueue extends TickingQueue
           //#if MC >= 11800
           //$$ if(rangeCheck(blockEvent.pos(), pos, range))
           //#else
-          if(rangeCheck(blockEvent.getPos(), pos, range))
-          //#endif
+          if (rangeCheck(blockEvent.getPos(), pos, range))
+            //#endif
             stepped = true;
-          executed_steps ++;
+          executed_steps++;
+//        } else {
+//
+//        }
         //#if MC >= 11800
         //$$ }
-        //$$ else
+        //$$ else {
+        //$$ level.blockEventsToReschedule.add(blockEvent);
         //$$   queue.remove(new QueueElement(blockEvent, depth-1));
+        //$$ }
         //#endif
       }
       if(stepped)
