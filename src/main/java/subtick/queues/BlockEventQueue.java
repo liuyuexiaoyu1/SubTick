@@ -13,6 +13,7 @@ import net.minecraft.world.level.BlockEventData;
 import org.apache.commons.lang3.tuple.Triple;
 
 import subtick.QueueElement;
+import subtick.SubTick;
 import subtick.TickPhase;
 import subtick.TickingMode;
 import subtick.network.ServerNetworkHandler;
@@ -86,10 +87,10 @@ public class BlockEventQueue extends TickingQueue
         //#endif
         //$$ {
         //#endif
-          if(!level.doBlockEvent(blockEvent))
-          {
+        //if(level.shouldTickBlocksAt(ChunkPos.pack(blockEvent.pos()))) {
+          if (!level.doBlockEvent(blockEvent)) {
             //queue.remove(new QueueElement(blockEvent, depth-1));
-            if(mirrorSuccess && !spentQueue.isEmpty()) {
+            if (mirrorSuccess && !spentQueue.isEmpty()) {
               spentQueue.remove(spentQueue.size() - 1);
             }
             continue;
@@ -104,24 +105,28 @@ public class BlockEventQueue extends TickingQueue
           //#if MC >= 11800
           //$$ if(rangeCheck(blockEvent.pos(), pos, range))
           //#else
-          if(rangeCheck(blockEvent.getPos(), pos, range))
-          //#endif
+          if (rangeCheck(blockEvent.getPos(), pos, range))
+            //#endif
             stepped = true;
-          executed_steps ++;
+          executed_steps++;
+//        } else {
+//
+//        }
         //#if MC >= 11800
         //$$ }
-        //$$ else
-        //$$   queue.remove(new QueueElement(blockEvent, depth-1));
+        //$$ else {
         //$$ level.blockEventsToReschedule.add(blockEvent);
+        //$$   queue.remove(new QueueElement(blockEvent, depth-1));
+        //$$ }
         //#endif
       }
       if(stepped)
         success_steps ++;
     }
-    return Triple.of(executed_steps, success_steps, exhausted = level.blockEvents.size() == 0);
+    return Triple.of(executed_steps, success_steps, exhausted = level.blockEvents.isEmpty());
   }
 
-  // RSMM compat
+  // RSMM compat (and vanilla behaviour...?)
   @Override
   public void end()
   {
@@ -133,6 +138,6 @@ public class BlockEventQueue extends TickingQueue
   @Override
   public boolean cantStep()
   {
-    return level.blockEvents.isEmpty();
+    return level == null || level.blockEvents.isEmpty();
   }
 }

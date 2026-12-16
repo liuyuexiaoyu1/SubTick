@@ -11,6 +11,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import subtick.commands.TickCommand;
+import subtick.queues.BlockEventQueue;
 import subtick.util.Translations;
 import subtick.commands.PhaseCommand;
 import subtick.commands.QueueCommand;
