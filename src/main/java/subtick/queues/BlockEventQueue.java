@@ -92,6 +92,9 @@ public class BlockEventQueue extends TickingQueue
             if(mirrorSuccess && !spentQueue.isEmpty()) {
               spentQueue.remove(spentQueue.size() - 1);
             }
+            //#if MC >= 11800
+            //$$ level.blockEventsToReschedule.add(blockEvent);
+            //#endif
             continue;
           }
 
@@ -112,16 +115,15 @@ public class BlockEventQueue extends TickingQueue
         //$$ }
         //$$ else
         //$$   queue.remove(new QueueElement(blockEvent, depth-1));
-        //$$ level.blockEventsToReschedule.add(blockEvent);
         //#endif
       }
       if(stepped)
         success_steps ++;
     }
-    return Triple.of(executed_steps, success_steps, exhausted = level.blockEvents.size() == 0);
+    return Triple.of(executed_steps, success_steps, exhausted = level.blockEvents.isEmpty());
   }
 
-  // RSMM compat
+  // RSMM compat (and vanilla behaviour...?)
   @Override
   public void end()
   {
@@ -133,6 +135,6 @@ public class BlockEventQueue extends TickingQueue
   @Override
   public boolean cantStep()
   {
-    return level.blockEvents.isEmpty();
+    return level == null || level.blockEvents.isEmpty();
   }
 }
