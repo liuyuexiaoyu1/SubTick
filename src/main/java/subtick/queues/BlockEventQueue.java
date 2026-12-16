@@ -32,7 +32,6 @@ public class BlockEventQueue extends TickingQueue
 
   public void updateQueue(ServerLevel level, BlockEventData be)
   {
-    SubTick.LOGGER.info("It is being added to the queue");
     if(queue.add(new QueueElement(be, depth)))
     {
       newQueueElementsCount ++;
@@ -61,7 +60,6 @@ public class BlockEventQueue extends TickingQueue
   {
     int executed_steps = 0;
     int success_steps = 0;
-    SubTick.LOGGER.info("Level count: "+level.blockEvents.size());
     while(success_steps < count && !level.blockEvents.isEmpty())
     {
       if(remainingSteps < 1)

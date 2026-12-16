@@ -87,7 +87,6 @@ public class QueueCommand
 
   private static int step(CommandSourceStack c, String commandKey, String modeKey, int count, int range, boolean force) throws CommandSyntaxException
   {
-    SubTick.LOGGER.info("Stepping!: range "+Settings.subtickDefaultRange+" real "+range);
     IQueues.get(c).schedule(c, TickingQueue.byCommandKey(commandKey), modeKey, count,
     //#if MC >= 11904
     //$$ BlockPos.containing(c.getPosition()),
