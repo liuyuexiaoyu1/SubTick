@@ -177,6 +177,7 @@ public class Queues implements IQueues
   @Override
   public void onScheduleBlockEvent(ServerLevel level, BlockEventData be)
   {
+    SubTick.LOGGER.info("On event!: "+stepping+" "+(queue instanceof BlockEventQueue));
     if(stepping && queue instanceof BlockEventQueue beq)
       beq.updateQueue(level, be);
   }
